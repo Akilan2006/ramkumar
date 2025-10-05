@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Portfolio - Ramkumar R</title>
+<!-- Font Awesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+html, body { height:100%; scroll-behavior:smooth; overflow-y:scroll; }
+body { font-family:'Montserrat',sans-serif; color:white; background:black; scroll-snap-type:y mandatory; }
+section { width:100%; min-height:100vh; display:flex; flex-direction:column; justify-content:center; align-items:center; scroll-snap-align:start; position:relative; text-align:center; padding:40px 20px; gap:30px; background:url('mech.jpg') no-repeat center center/cover; }
+.section-icons { position:absolute; top:20px; right:30px; display:flex; gap:20px; z-index:100; }
+.section-icons a { color:white; font-size:24px; text-decoration:none; background:rgba(255,255,255,0.1); padding:10px; border-radius:50%; backdrop-filter:blur(6px); transition:0.3s ease; }
+.section-icons a:hover { color:#ffeb3b; background:rgba(255,255,255,0.3); transform:scale(1.2); }
+
+.intro-section { text-align:right; justify-content:flex-end; align-items:flex-end; flex-direction:column; padding-right:10%; gap:20px; }
+.intro .greeting { font-size:50px; text-shadow:2px 2px 10px #00ffff33,0 0 20px #00ffff55; }
+.intro .name { font-size:80px; color:cyan; text-shadow:0 0 10px cyan,0 0 20px cyan,0 0 30px #00ffff99,0 0 40px #00ffffaa; transition: transform 0.3s, text-shadow 0.3s; }
+.intro .name:hover { transform:scale(1.1); text-shadow:0 0 15px cyan,0 0 30px cyan,0 0 45px #00ffffcc,0 0 60px #00ffffee; }
+.intro .about-content { font-size:20px; max-width:700px; text-align:right; color:white; line-height:1.8; }
+
+.section-row { display:flex; flex-direction:column; align-items:flex-start; gap:40px; max-width:1000px; margin-top:20px; }
+.content { font-size:20px; line-height:1.8; color:white; text-align:left; flex:1; display:flex; flex-direction:column; gap:20px; }
+section h2 { font-size:48px; color:cyan; margin-bottom:30px; text-shadow:0 0 10px cyan,0 0 20px cyan; align-self:flex-start; }
+
+/* Featured Industrial Visits */
+.featured-section { width:100%; display:flex; justify-content:center; align-items:center; flex-direction:column; gap:20px; }
+.featured-box { background: rgba(255,255,255,0.1); border-radius:16px; backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); border:1px solid rgba(255,255,255,0.2); max-width:900px; width:90%; height:400px; padding:20px; text-align:left; cursor:pointer; transition:0.3s ease; position:relative; overflow:hidden; display:flex; flex-direction:column; justify-content:space-between; }
+.featured-box:hover { background: rgba(255,255,255,0.2); }
+.featured-description { overflow: visible; white-space: normal; text-overflow: clip; margin-bottom:10px; }
+
+.iv-slide-track {
+  display:flex;
+  overflow-x:auto;
+  scroll-behavior:smooth;
+  border-radius:12px;
+  gap:10px;
+  height:220px; /* fixed landscape height */
+  justify-content:flex-start;
+  align-items:center;
+}
+
+.iv-images {
+  flex: 0 0 auto;
+  max-height:100%;
+  width:auto;
+  border-radius:12px;
+  object-fit:contain;
+}
+
+.dots { display:flex; justify-content:center; gap:15px; margin-top:15px; }
+.dot { height:15px; width:15px; background-color: rgba(255,255,255,0.5); border-radius:50%; display:inline-block; cursor:pointer; transition:0.3s ease; }
+.dot.active { background-color: cyan; }
+
+/* Modal */
+.modal { display:none; position:fixed; z-index:200; left:0; top:0; width:100%; height:100%; overflow:auto; background-color:rgba(0,0,0,0.95); padding:40px 20px; color:white; }
+.modal-content { max-width:1000px; margin:auto; background:rgba(0,0,0,0.9); padding:30px; border-radius:16px; overflow-y:auto; max-height:90vh; }
+.close { color:#fff; float:right; font-size:28px; font-weight:bold; cursor:pointer; }
+.close:hover { color:cyan; }
+
+#image-thumbnails img { transition:0.3s ease; cursor:pointer; border-radius:8px; }
+#image-thumbnails img:hover { transform:scale(1.1); }
+
+/* Ending Section */
+.ending-section { flex-direction:column; justify-content:center; align-items:center; text-align:center; gap:20px; }
+.ending-overlay { position:absolute; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.5); z-index:0; }
+.thank-text, .check-text { opacity:0; position:relative; color:cyan; text-shadow:0 0 15px cyan,0 0 30px cyan; margin:10px 0; z-index:1; }
+.thank-text { font-size:72px; animation: slideInLeft 1.2s ease-out forwards; }
+.check-text { font-size:48px; animation: slideInRight 1.2s ease-out forwards; }
+@keyframes slideInLeft { 0% { transform:translateX(-150%); opacity:0; } 100% { transform:translateX(0); opacity:1; } }
+@keyframes slideInRight { 0% { transform:translateX(150%); opacity:0; } 100% { transform:translateX(0); opacity:1; } }
+
+.reach-section { flex-direction:column; justify-content:center; align-items:center; text-align:center; padding:60px 20px; gap:40px; }
+.reach-section h2 { font-size:48px; color:cyan; margin-bottom:20px; text-shadow:0 0 10px cyan,0 0 20px cyan; }
+.contact-row { display:flex; justify-content:space-around; align-items:center; width:100%; max-width:800px; color:white; font-size:20px; gap:20px; flex-wrap:wrap; text-align:center; }
+
+@media(max-width:768px){
+  .intro .greeting{font-size:36px;}
+  .intro .name{font-size:60px;}
+  .intro .about-content{font-size:18px;}
+  section h2{font-size:36px;}
+  .content{font-size:18px;}
+  .contact-row { flex-direction: column; gap: 15px; width: 90%; }
+  .section-row{flex-direction:column;align-items:center;}
+  .featured-box { height:auto; }
+  .iv-slide-track { height:180px; }
+}
+@media(max-width:480px){
+  .intro .greeting{font-size:28px;}
+  .intro .name{font-size:40px;}
+  .intro .about-content{font-size:16px;}
+  section h2{font-size:28px;}
+  .content{font-size:16px;}
+  .contact-row { flex-direction: column; gap: 15px; width: 90%; }
+  .featured-box { height:auto; }
+  .iv-slide-track { height:150px; }
+}
+
+.about-content-box {
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(10px);
+  padding: 30px 40px;
+  border-radius: 20px;
+  max-width: 1200px;
+  font-size: 17px;
+  line-height: 1.8;
+  color: #f1f1f1;
+  margin: 0 auto;
+  text-align: center;
+}
+
+/* Responsive adjustments */
+@media(max-width:768px) {
+  .about-content-box {
+    padding: 25px 30px;
+    font-size: 16px;
+  }
+}
+
+@media(max-width:480px) {
+  .about-content-box {
+    padding: 20px 20px;
+    font-size: 15px;
+  }
+}
+
+.intro {
+  position: relative; /* keep the container positioning */
+}
+
+.intro-png {
+  width: 240px;
+  height: auto;
+  position: absolute; /* position the image relative to the intro section */
+  right: 20px;        /* distance from the right edge */
+  top: -70px;             /* adjust vertical position as needed */
+  margin: 0;
+  margin-right: 700px;
+
+}
+
+/* Responsive adjustments */
+@media(max-width:768px) {
+  .intro-png { width: 140px; right: 10px; }
+}
+
+@media(max-width:480px) {
+  .intro-png { width: 100px; right: 5px; }
+}
+
+
+
+</style>
+</head>
+<body>
+
+<!-- Intro Section -->
+<section id="intro"  class="intro-section">
+  <div class="intro">
+    <div class="greeting">Hello I am</div>
+    <div class="name">RAMKUMAR R</div>
+
+    <!-- PNG Image above the box -->
+<img src="rm.png" alt="Ramkumar" class="intro-png">
+
+    <!-- Centered Box for Detailed Info -->
+<div class="about-content-box">
+  passionate pre-final year <b>B.E. Mechanical & Automation Engineering</b> student
+  with a strong grasp of <b>Manufacturing, Robotics and Automation</b> for
+  innovation. Proven leadership experience as <b>Cadet of NCC- Army SVCE</b>, and
+  technical acumen demonstrated during a student internship at <b>MIT Siemens
+  CoE</b>. Skilled in <b>AutoCAD 2D and 3D designs</b>, <b>Python</b>, AI-based tools, and
+  web design. Winner of college-level competitions and actively involved in
+  symposiums, sports, and club activities.
+</div>
+
+  </div>
+  <div class="section-icons">
+  <a href="#intro"><i class="fa fa-home"></i></a>
+  <a href="#who"><i class="fa fa-user"></i></a>
+  <a href="#education"><i class="fa fa-graduation-cap"></i></a>
+  <a href="#featured"><i class="fa fa-photo-film"></i></a>
+  <a href="#reach"><i class="fa fa-envelope"></i></a>
+</div>
+</section>
+
+<!-- Who I Am Section -->
+<section id="who" class="who-section">
+  <h2>Who I Am</h2>
+  <div class="section-row">
+    <div class="content">
+      <strong>NATIONALITY:</strong> INDIAN<br>
+      <strong>Ph.NO:</strong> +91-6380326946<br>
+      <strong>Mail:</strong> info.ramkumar.ai@gmail.com
+    </div>
+  </div>
+  <div class="section-icons">
+  <a href="#intro"><i class="fa fa-home"></i></a>
+  <a href="#who"><i class="fa fa-user"></i></a>
+  <a href="#education"><i class="fa fa-graduation-cap"></i></a>
+  <a href="#featured"><i class="fa fa-photo-film"></i></a>
+  <a href="#reach"><i class="fa fa-envelope"></i></a>
+</div>
+</section>
+
+<!-- Education Section -->
+<section id="education" class="education-section">
+  <h2>Education</h2>
+  <div class="section-row">
+    <div class="content">
+      <p><i class="fa fa-arrow-right"></i> <strong>Under Graduate</strong><br>B.E Mechanical Engineering and Automation</p>
+      <p><i class="fa fa-arrow-right"></i> <strong>Class 11-12</strong><br>Fatima Matric Hr Sec School</p>
+      <p><i class="fa fa-arrow-right"></i> <strong>Class 10</strong><br>Fatima Matric Hr Sec School<br>Grade: 83%</p>
+    </div>
+  </div>
+  <div class="section-icons">
+  <a href="#intro"><i class="fa fa-home"></i></a>
+  <a href="#who"><i class="fa fa-user"></i></a>
+  <a href="#education"><i class="fa fa-graduation-cap"></i></a>
+  <a href="#featured"><i class="fa fa-photo-film"></i></a>
+  <a href="#reach"><i class="fa fa-envelope"></i></a>
+</div>
+
+</section>
+
+<!-- Featured Section -->
+<section  id="featured" class="featured-section">
+  <h2>Featured </h2>
+  <div id="iv-container">
+    <!-- TAFE IV -->
+    <div class="featured-box" data-index="0">
+      <strong>Industrial Visit to TAFE – A Day of Learning and Exposure!</strong>
+      <p class="featured-description">
+        Yesterday, we had an amazing opportunity to visit TAFE – Tractors and Farm Equipment Limited at the Kelambakkam Plant, Chennai. The visit offered a fascinating glimpse into advanced manufacturing processes and precision engineering.
+      </p>
+      <div class="iv-slide-track">
+        <img src="iv1.jpg" class="iv-images" alt="TAFE 1">
+        <img src="iv2.jpg" class="iv-images" alt="TAFE 2">
+        <img src="iv3.jpg" class="iv-images" alt="TAFE 3">
+        <img src="iv4.jpg" class="iv-images" alt="TAFE 4">
+        <img src="iv5.jpg" class="iv-images" alt="TAFE 5">
+        <img src="iv6.jpg" class="iv-images" alt="TAFE 6">
+        <img src="iv7.jpg" class="iv-images" alt="TAFE 7">
+      </div>
+      <div class="full-content" style="display:none;">
+        <p>
+          We explored:
+          <ul>
+            <li>👁‍🗨 Tractor Component Manufacturing – Observed the step-by-step process of crafting crucial tractor parts.</li>
+            <li>👁‍🗨 Gear Heat Treatment & Quenching – Learned how heat treatment improves the strength and durability of gears.</li>
+            <li>👁‍🗨 Horizontal Machining Center (₹3 Crores) – Witnessed this state-of-the-art machine in action, producing crown wheels and pinions for TAFE tractors.</li>
+            <li>👁‍🗨 ISO-Certified Facilities – The plant adheres to ISO 9001:2008, ensuring high-quality standards across all operations.</li>
+          </ul>
+          Key Highlights:
+          <ul>
+            <li>Gained insights into precision manufacturing and industrial workflows.</li>
+            <li>Understood the critical role of heat treatment and quenching in gear production.</li>
+            <li>Experienced modern CNC technology applied to real-world tractor manufacturing.</li>
+            <li>Observed rigorous quality checks that uphold TAFE’s excellence.</li>
+          </ul>
+          This industrial visit greatly expanded our knowledge of practical engineering applications in the agricultural sector.
+          <br><br>
+          A sincere thanks to our Head of Department and all faculty members for coordinating this valuable learning experience!
+          <br><br>
+          #TAFE #IndustrialVisit #MechanicalEngineering #Manufacturing #HeatTreatment #CNC #EngineeringExposure #Thankful #StudentExperience
+        </p>
+        <img src="iv1.jpg">
+        <img src="iv2.jpg">
+        <img src="iv3.jpg">
+        <img src="iv4.jpg">
+        <img src="iv5.jpg">
+        <img src="iv6.jpg">
+        <img src="iv7.jpg">
+      </div>
+    </div>
+
+    <!-- Mahindra IV -->
+    <div class="featured-box" data-index="1" style="display:none;">
+      <strong>An Insightful Day at Mahindra Research Valley (MRV), Chennai!</strong>
+      <p class="featured-description">
+        On May 10, 2025, I had the incredible opportunity to attend a one-day workshop at Mahindra Research Valley (MRV), Chengalpattu, organized by Motor Vikatan. The day was filled with learning, exploration, and inspiration.
+      </p>
+
+      <div class="iv-slide-track">
+        <img src="mrv1.jpg" class="iv-images" alt="MRV 1">
+        <img src="mrv2.jpg" class="iv-images" alt="MRV 2">
+        <img src="mrv3.jpg" class="iv-images" alt="MRV 3">
+        <img src="mrv4.jpg" class="iv-images" alt="MRV 4">
+        <img src="mrv5.jpg" class="iv-images" alt="MRV 5">
+        <img src="mrv6.jpg" class="iv-images" alt="MRV 6">
+        <img src="mrv7.jpg" class="iv-images" alt="MRV 7">
+        <img src="mrv8.jpg" class="iv-images" alt="MRV 8">
+        <img src="mrv9.jpg" class="iv-images" alt="MRV 9">
+        <img src="mrv10.jpg" class="iv-images" alt="MRV 10">
+        <img src="mrv11.jpg" class="iv-images" alt="MRV 11">
+        <img src="mrv12.jpg" class="iv-images" alt="MRV 12">
+        <img src="mrv13.jpg" class="iv-images" alt="MRV 13">
+        <img src="mrv14.jpg" class="iv-images" alt="MRV 14">
+        <img src="mrv15.jpg" class="iv-images" alt="MRV 15">
+        <img src="mrv16.jpg" class="iv-images" alt="MRV 16">
+        <img src="mrv17.jpg" class="iv-images" alt="MRV 17">
+        <img src="mrv18.jpg" class="iv-images" alt="MRV 18">
+      </div>
+
+      <div class="full-content" style="display:none;">
+        <p>
+          On May 10, 2025, I attended a one-day workshop at Mahindra Research Valley (MRV), Chengalpattu, organized by Motor Vikatan. The day began with an inspiring introduction by <strong>Velusamy Ramasamy Sir</strong>, President of Automotive Technology & Product Development at Mahindra, setting the tone for a deep dive into the future of mobility.
+        </p>
+        <p>
+          The workshop focused on Mahindra’s cutting-edge electric vehicles, including the XEV BE and XEV 9e. I gained insights into EV design sessions titled Vehicles Attributes Simulation & Development by Philip Joseph, Vishal Chaudhari & Praveen Bansode, along with guidance from Mahindra’s expert engineers, design leads, and HR/Admin teams.
+        </p>
+        <p>
+          A special session titled <strong>Story behind INGLO Platform</strong> by Dr. VIKRAMAN V, Engineering Head at Mahindra, provided a fascinating look into the architecture and origins of Mahindra’s EV platforms, highlighting the scale and complexity of modern EV engineering.
+        </p>
+        <p>Key highlights of the day:</p>
+        <ul>
+          <li>👁‍🗨 Explored XEV BE and XEV 9E electric vehicles</li>
+          <li>👁‍🗨 Gained insights into EV design, development, and testing processes</li>
+          <li>👁‍🗨 Guided tour of advanced labs including:
+            <ul>
+              <li>Battery Terminology Lab</li>
+              <li>Electric Powertrain Lab</li>
+              <li>Vibration & NVH Testing Labs</li>
+              <li>Electronic Systems & Software Lab</li>
+              <li>Component Life Testing Robots (door, steering, seat, etc.)</li>
+              <li>Vehicle Chassis Dyno & Engine Test Facility</li>
+            </ul>
+          </li>
+        </ul>
+        <p>
+          These facilities are at the heart of Mahindra’s R&D, enabling rigorous testing and validation to ensure safety, performance, and reliability of their vehicles.
+        </p>
+        <p>
+          Big thanks to Motor Vikatan and Mahindra Group for this immersive experience. Exposure to real-world R&D, hands-on engineering, and direct interaction with industry leaders has truly broadened my understanding of electric mobility. Excited to see how Mahindra is shaping the future of EVs in India!
+        </p>
+
+        <img src="mrv1.jpg">
+        <img src="mrv2.jpg">
+        <img src="mrv3.jpg">
+        <img src="mrv4.jpg">
+        <img src="mrv5.jpg">
+        <img src="mrv6.jpg">
+        <img src="mrv7.jpg">
+        <img src="mrv8.jpg">
+        <img src="mrv9.jpg">
+        <img src="mrv10.jpg">
+        <img src="mrv11.jpg">
+        <img src="mrv12.jpg">
+        <img src="mrv13.jpg">
+        <img src="mrv14.jpg">
+        <img src="mrv15.jpg">
+        <img src="mrv16.jpg">
+        <img src="mrv17.jpg">
+        <img src="mrv18.jpg">
+      </div>
+    </div>
+
+   <!-- Siemens Internship Updated -->
+<div class="featured-box" data-index="2" style="display:none;">
+  <strong>Exciting Milestone Achieved! 🎉</strong>
+  <p class="featured-description">
+    I’m thrilled to share that I’ve successfully completed my internship at Siemens Center of Excellence, Anna University, MIT Campus! During this journey, I had the opportunity to work on a sorting process project using Siemens TIA Portal V14, gaining hands-on experience in industrial automation.
+  </p>
+  <div class="iv-slide-track">
+    <img src="ms1.jpg" class="iv-images" alt="Siemens 1">
+    <img src="ms2.jpg" class="iv-images" alt="Siemens 2">
+    <img src="ms3.jpg" class="iv-images" alt="Siemens 3">
+    
+  </div>
+  <div class="full-content" style="display:none;">
+    <p>
+      Highlights of my internship:
+      <ul>
+        <li>Worked on a sorting process project using Siemens TIA Portal V14</li>
+        <li>Gained hands-on experience in industrial automation</li>
+        <li>Exposure to real-world challenges, collaborative teamwork, and cutting-edge technologies</li>
+        <li>Met incredible peers and mentors who enriched the experience</li>
+      </ul>
+      A big thank you to Siemens CoE, my mentors, and my fellow interns for their guidance and support throughout this journey. Looking forward to applying these skills and continuing to grow in the field of industrial automation!
+      <br><br>
+      #Internship #SiemensCoE #IndustrialAutomation #TIAportal #LearningAndGrowth #Networking
+    </p>
+    <img src="ms1.jpg">
+    <img src="ms2.jpg">
+    <img src="ms3.jpg">
+    
+  </div>
+</div>
+
+
+  <!-- Seimen -->
+    <div class="featured-box" data-index="3" style="display:none;">
+      <strong>Industrial Visit to TAFE – A Day of Learning and Exposure!</strong>
+      <p class="featured-description">
+Excited to share that I attended an internship today at the Siemens Center of Excellence, located at Anna University's MIT campus. It was an incredible experience to learn and explore cutting-edge technologies in such a prestigious environment. Looking forward to gaining more knowledge and insights during this journey!      </p>
+      <div class="iv-slide-track">
+        <img src="si1.jpg" class="iv-images" alt="TAFE 1">
+        <img src="si2.jpg" class="iv-images" alt="TAFE 2">
+        <img src="si3.jpg" class="iv-images" alt="TAFE 3">
+        
+      </div>
+      <div class="full-content" style="display:none;">
+        <p>Excited to share that I attended an internship today at the Siemens Center of Excellence, located at Anna University's MIT campus. It was an incredible experience to learn and explore cutting-edge technologies in such a prestigious environment. Looking forward to gaining more knowledge and insights during this journey!      </p>
+
+        </p>
+        <img src="si1.jpg">
+        <img src="si2.jpg">
+        <img src="si3.jpg">
+        
+      </div>
+    </div>
+
+
+
+  </div>
+  <div class="dots">
+    <span class="dot active" onclick="showIV(0)"></span>
+    <span class="dot" onclick="showIV(1)"></span>
+    <span class="dot" onclick="showIV(2)"></span>
+    <span class="dot" onclick="showIV(3)"></span>
+  </div>
+</section>
+
+<!-- Modal -->
+<div id="iv-modal" class="modal">
+  <div class="modal-content">
+    <span class="close" onclick="closeModal()">&times;</span>
+    <div id="modal-text"></div>
+    <div id="image-thumbnails" style="display:flex; flex-wrap:wrap; gap:10px; margin-top:20px;"></div>
+  </div>
+</div>
+
+<!-- Full Image Modal -->
+<div id="image-modal" class="modal">
+  <div class="modal-content" style="text-align:center;">
+    <span class="close" onclick="closeImageModal()">&times;</span>
+    <img id="full-image" src="" style="max-width:100%; max-height:80vh; object-fit:contain;">
+  </div>
+</div>
+
+<!-- Activities Section -->
+<section id="activities" style="min-height:80vh; background:url('mech.jpg') center/cover no-repeat; color:white; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:50px; position:relative;">
+  <h2>My Activities</h2>
+
+  <!-- Activity List -->
+  <div id="activity-list" style="display:flex; flex-direction:column; gap:20px; width:90%; max-width:600px;">
+    <div class="activity-item" onclick="openActivity(0)" style="background:rgba(255,255,255,0.1); padding:20px; border-radius:15px; cursor:pointer;">
+      <h3>✨Thrilled to share my learning experience!</h3>
+    </div>
+    <div class="activity-item" onclick="openActivity(1)" style="background:rgba(255,255,255,0.1); padding:20px; border-radius:15px; cursor:pointer;">
+      <h3>🚀 Excited to share a glimpse of the future of AI + 3D Technology!</h3>
+    </div>
+    <div class="activity-item" onclick="openActivity(2)" style="background:rgba(255,255,255,0.1); padding:20px; border-radius:15px; cursor:pointer;">
+      <h3>Robotics Laboratory- capabilities of RT Toolbox software</h3>
+    </div>
+  </div>
+</section>
+
+<!-- Fullscreen Activity Modal -->
+<div id="activity-modal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.95); color:white; z-index:200; overflow-y:auto; padding:40px 20px;">
+  <div style="max-width:1000px; margin:auto; background:rgba(0,0,0,0.9); padding:30px; border-radius:16px; position:relative;">
+    <span onclick="closeActivity()" style="position:absolute; top:15px; right:20px; font-size:30px; cursor:pointer;">&times;</span>
+
+    <!-- Detailed Activities Content -->
+    <div class="activity-detail" style="display:none;">
+      <h2>✨Thrilled to share my learning experience!</h2>
+      <p>I had the opportunity to attend the National Level Symposium FACTURERZ'25, organized by the Department of Manufacturing Engineering, CIPET-IPT, Chennai, on 19th September 2025.</p>
+      <br><p>
+As part of the event, I participated in the workshop on "HYBRID MANUFACTURING – Additive Meets Subtractive for Cutting-Edge Manufacturing", which provided valuable insights into the integration of additive and subtractive techniques for advanced manufacturing solutions.</p><br>
+      <p>Grateful to CIPET-IPT, Chennai, for organizing such an impactful symposium and creating a platform to explore emerging technologies in manufacturing.</p>
+      <img src="a11.jpg" style="width:100%; max-width:500px; border-radius:10px; margin-top:10px;">
+      <img src="a12.jpg" style="width:100%; max-width:500px; border-radius:10px; margin-top:10px;">
+      <img src="a13.jpg" style="width:100%; max-width:500px; border-radius:10px; margin-top:10px;">
+      <img src="a14.jpg" style="width:100%; max-width:500px; border-radius:10px; margin-top:10px;">
+      <img src="a15.jpg" style="width:100%; max-width:500px; border-radius:10px; margin-top:10px;">
+      <img src="a16.jpg" style="width:100%; max-width:500px; border-radius:10px; margin-top:10px;">
+    
+    </div>
+
+    <div class="activity-detail" style="display:none;">
+      <h2>🚀 Excited to share a glimpse of the future of AI + 3D Technology</h2>
+      <p>This image was created using Gemini AI, where physical presence meets digital imagination. From 3D scanning to modeling, and finally bringing a lifelike miniature version into reality – it’s amazing to see how AI is transforming design, creativity, and visualization.</p><br>
+      <p><br>🔹 AI-powered 3D modeling<br>
+🔹 Digital-to-physical transformation<br>
+🔹 Innovative possibilities in education, product design & simulation</p><br>
+      <p>Truly, the boundary between the real and the virtual is getting thinner every day. 🌐✨</p>
+      <img src="b1.jpg" style="width:100%; max-width:500px; border-radius:10px; margin-top:10px;">
+    </div>
+
+     <div class="activity-detail" style="display:none;">
+      <h2>Robotics Laboratory- capabilities of RT Toolbox software</h2>
+      <p>Yesterday, we had an engaging session in the Robotics Laboratory, where we explored the capabilities of RT Toolbox software. This session provided us with practical exposure to:</p>
+      <br><p>🔧 Understanding the construction and components of industrial robots<br>
+💡 Learning the fundamentals of robotic programming<br>
+🤖 Operating robots and performing real-time tasks</p><br>
+      <p>We worked through key experiments including:<br>
+1️⃣ Study of robot’s configuration<br>
+2️⃣ Operating a robot using the Teach Pendant<br>
+3️⃣ Introduction to robot programming<br>
+4️⃣ Robot programming using linear interpolation<br>
+5️⃣ Continuous path programming for advanced task execution</p>
+      <img src="c1.jpg" style="width:100%; max-width:500px; border-radius:10px; margin-top:10px;">
+      <img src="c2.jpg" style="width:100%; max-width:500px; border-radius:10px; margin-top:10px;">
+      <img src="c3.jpg" style="width:100%; max-width:500px; border-radius:10px; margin-top:10px;">
+    </div>
+  </div>
+</div>
+
+<!-- Certificates Section -->
+<section id="certificates" style="min-height:80vh; background:url('mech.jpg') center/cover no-repeat; color:white; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:50px; position:relative;">
+  <h2>My Certificates</h2>
+
+  <!-- Horizontal Carousel -->
+  <div id="certificates-carousel" style="width:90%; max-width:900px; overflow-x:auto; display:flex; gap:20px; padding:20px; scroll-behavior:smooth;">
+    <!-- Certificate 1 -->
+    <img src="cer1.jpg" alt="Python Certificate" class="cert-thumb" 
+         data-title="National Level Online Quiz Competition organized by the Bureau of Indian Standards (BIS)" 
+         data-desc="Completed Online Quiz Competition "
+         style="width:150px; height:100px; object-fit:cover; border-radius:10px; cursor:pointer;">
+    <!-- Certificate 2 -->
+    <img src="cer2.jpg" alt="NPTEL Certificate" class="cert-thumb" 
+         data-title="NPTEL Certificate" 
+         data-desc="Completed NPTEL online certification "
+         style="width:150px; height:100px; object-fit:cover; border-radius:10px; cursor:pointer;">
+    <!-- Certificate 3 -->
+  </div>
+</section>
+
+<!-- Certificate Popup Modal -->
+<div id="cert-modal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.95); z-index:200; justify-content:center; align-items:center;">
+  <div style="max-width:800px; width:90%; background:rgba(0,0,0,0.9); padding:30px; border-radius:15px; color:white; text-align:center; position:relative;">
+    <span style="position:absolute; top:10px; right:20px; font-size:30px; cursor:pointer;" onclick="closeCertModal()">×</span>
+    <h3 id="cert-title"></h3>
+    <img id="cert-image" src="" style="width:100%; max-height:400px; object-fit:contain; border-radius:10px; margin-top:20px;">
+    <p id="cert-desc" style="margin-top:15px; line-height:1.6;"></p>
+  </div>
+</div>
+
+ 
+
+<!-- 🌟 PROJECTS SECTION -->
+<section id="projects" style="min-height:100vh; background:url('mech2.jpg') center/cover no-repeat; color:white; font-family:'Poppins',sans-serif; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; backdrop-filter:blur(6px); background-color:rgba(0,0,0,0.5);">
+  <h1 style="margin-bottom:40px;">MY PROJECTS</h1>
+
+  <div class="project-list" style="display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:25px; width:80%; max-width:900px;">
+    
+    <div class="project-card" onclick="document.getElementById('project1').scrollIntoView({behavior:'smooth'})" style="background:rgba(255,255,255,0.1); padding:20px; border-radius:15px; cursor:pointer; transition:0.3s;">
+      <img src="prpv.jpg" alt="AI Chatbot" style="width:160px; height:80px; margin-bottom:15px;">
+      <h3>
+Sorting station process Using Siemens TIA Portal and MTAB Process Stations</h3>
+      
+    </div>
+
+    <div class="project-card" onclick="document.getElementById('project2').scrollIntoView({behavior:'smooth'})" style="background:rgba(255,255,255,0.1); padding:20px; border-radius:15px; cursor:pointer; transition:0.3s;">
+      <img src="prpv2.jpg" alt="Android App" style="width:80px; height:160px; margin-bottom:15px;">
+      <h3>IOT Virtual Doctor Robot</h3>
+    </div>
+
+    
+
+  </div>
+</section>
+
+<!-- 🧠 PROJECT DETAIL SECTION 1 -->
+<section id="project1" style="min-height:100vh; background:url('mech.jpg') center/cover no-repeat; color:white; font-family:'Poppins',sans-serif; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; backdrop-filter:blur(6px); background-color:rgba(0,0,0,0.6); padding:50px;">
+  <h2>Sorting station process Using Siemens TIA Portal and MTAB Process Stations</h2>
+  
+  <p style="max-width:700px; margin-top:20px;">
+    Sorting stations are crucial in modern industries for efficiently sorting objects based on 
+    colour attributes, enhancing productivity, and ensuring quality control. These systems find 
+    extensive applications across various sectors such as food processing, recycling, 
+    pharmaceuticals, and logistics, where automation of the sorting process leads to 
+    streamlined operations, reduced errors, and optimized resource utilization.
+  </p>
+
+  <p>Programmable Logic Controller, is a computer built to function reliably under the 
+    tough conditions of industrial environments like extreme temperatures or dusty areas. It 
+    automates processes in industries, including manufacturing and wastewater treatment. 
+  </p>
+ 
+  <p>For this project, we utilized the TIA Portal to code and develop the HML. The PLC used is 
+    the Siemens SIMATIC S7-1200 CPU 1214C DC/DC/DC (6ES7214-1AD40-0XBO). This 
+    powerful PLC supports advanced control and automation tasks.
+  </p>
+
+  <!-- Wrap images in a flex container for horizontal layout -->
+  <div style="display:flex; gap:20px; flex-wrap:wrap; justify-content:center; margin-top:30px;">
+    <img src="p1.jfif" alt="Project Image 1" style="max-width:320px; width:100%; border-radius:15px;">
+    <img src="p2.jfif" alt="Project Image 2" style="max-width:320px; width:100%; border-radius:15px;">
+    <img src="p3.jfif" alt="Project Image 3" style="max-width:100px; width:100%; border-radius:15px;">
+  </div>
+</section>
+
+
+<!-- 📱 PROJECT DETAIL SECTION 2 -->
+<section id="project2" style="min-height:100vh; background:url('mech.jpg') center/cover no-repeat; color:white; font-family:'Poppins',sans-serif; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; backdrop-filter:blur(6px); background-color:rgba(0,0,0,0.6); padding:50px;">
+  <h2>IOT Virtual Doctor Robot</h2>
+<div style="display:flex; align-items:flex-start; justify-content:center; gap:40px; flex-wrap:wrap; max-width:1000px; margin-top:20px;">
+  <!-- Content (left side) -->
+  <div style="flex:1; max-width:650px; color:white; line-height:1.6; text-align:left;">
+    <p>Doctors are usually needed to work at every hospital and emergency centre every now and then. But it is not feasible for every doctor to be available at every place at desired time. The problem with video calling is that video calls need to be done from a PC or laptop on a desk. This limits the doctors capacity to view patient or around operation theatre at will or even move through hospital rooms as needed.</p>
+
+    <p>To help solve this issue we here develop a virtual doctor robot that allows a doctor to virtually move around at a remote location at will and even talk to people at remote location as desired. This robot provides a whole lot of advantages for doctors:</p>
+
+    <ul>
+      <li>Doctor’s ability to be at any place anytime</li>
+      <li>Doctors can move around in operation theatres</li>
+      <li>Doctors can move around the patient with ease</li>
+      <li>Doctors can see medical reports remotely via video calls</li>
+      <li>Doctors can move around in other rooms at will</li>
+    </ul>
+  </div>
+
+  <!-- Image (right side) -->
+  <img src="p4.jfif" alt="IOT Virtual Doctor Robot" style="max-width:300px; width:100%; border-radius:15px;">
+</div>
+</section>
+
+
+<!-- Reach Me Out Section -->
+<section id="reach" class="reach-section">
+  <h2>Reach Me Out</h2>
+  <div class="contact-row" style="display:flex; justify-content:space-between; align-items:center; width:100%; max-width:800px; gap:20px; flex-wrap:wrap;">
+    
+    <!-- Email -->
+    <div style="flex:1; text-align:left;">
+      <strong>Email:</strong><br>
+      <p>info.ramkumar.ai@gmail.com</p>
+    </div>
+    
+    <!-- Phone -->
+    <div style="flex:1; text-align:center;">
+      <strong>Phone No:</strong><br>
+      <p>+91-6380326946</p>
+    </div>
+    
+    <!-- LinkedIn -->
+    <div style="flex:1; text-align:right;">
+      <strong>LinkedIn:</strong><br>
+      <a href="https://www.linkedin.com/in/ramkumarr2006/" target="_blank" style="color:white; text-decoration:none;">Ramkumar R</a>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- Ending Section -->
+<section id="ending" class="ending-section">
+  <div class="thank-text">THANK YOU</div>
+  <div class="check-text">FOR CHECKING OUT</div>
+</section>
+
+<script>
+const ivBoxes = document.querySelectorAll('.featured-box');
+const dots = document.querySelectorAll('.dot');
+const modal = document.getElementById('iv-modal');
+const modalText = document.getElementById('modal-text');
+
+let currentIV = 0;
+
+// Show IV card by index
+function showIV(index){
+  ivBoxes.forEach((box,i)=>{
+    box.style.display = (i===index) ? 'block' : 'none';
+  });
+  dots.forEach((dot,i)=>dot.classList.toggle('active', i===index));
+  currentIV = index;
+}
+
+// Automatic IV card slideshow every 9 seconds
+setInterval(()=>{
+  let nextIV = (currentIV + 1) % ivBoxes.length;
+  showIV(nextIV);
+}, 9000);
+
+// Open modal on card click
+ivBoxes.forEach(box=>{
+  box.addEventListener('click', ()=>{
+    const hiddenContent = box.querySelector('.full-content');
+
+    // Only include textual content
+    const textContent = Array.from(hiddenContent.childNodes)
+      .filter(node => node.nodeName !== 'IMG')
+      .map(node => node.outerHTML || node.textContent)
+      .join('');
+
+    modalText.innerHTML = box.querySelector('strong').outerHTML 
+      + box.querySelector('.featured-description').outerHTML
+      + textContent;
+
+    // Create thumbnails for images only
+    const thumbnailsDiv = document.getElementById('image-thumbnails');
+    thumbnailsDiv.innerHTML = '';
+    hiddenContent.querySelectorAll('img').forEach(img=>{
+      const thumb = document.createElement('img');
+      thumb.src = img.src;
+      thumb.style.width = '120px';
+      thumb.style.height = '80px';
+      thumb.style.objectFit = 'cover';
+      thumb.style.cursor = 'pointer';
+      thumb.style.borderRadius = '8px';
+      thumb.addEventListener('click', ()=>{
+        document.getElementById('full-image').src = img.src;
+        document.getElementById('image-modal').style.display = 'block';
+      });
+      thumbnailsDiv.appendChild(thumb);
+    });
+
+    modal.style.display = 'block';
+  });
+});
+
+// Close modals
+function closeModal(){ modal.style.display='none'; }
+function closeImageModal(){ document.getElementById('image-modal').style.display='none'; }
+
+// Initialize first IV card
+showIV(0);
+
+
+const details = document.querySelectorAll('.activity-detail');
+
+function openActivity(index){
+  details.forEach(d => d.style.display='none'); // hide all
+  details[index].style.display='block';        // show selected
+  document.getElementById('activity-modal').style.display='block';
+}
+
+function closeActivity(){
+  document.getElementById('activity-modal').style.display='none';
+}
+
+
+
+// Get all certificate thumbnails
+const certThumbs = document.querySelectorAll('.cert-thumb');
+const certModal = document.getElementById('cert-modal');
+const certImage = document.getElementById('cert-image');
+const certTitle = document.getElementById('cert-title');
+const certDesc = document.getElementById('cert-desc');
+
+// Open modal on thumbnail click
+certThumbs.forEach(thumb => {
+  thumb.addEventListener('click', () => {
+    certImage.src = thumb.src;
+    certTitle.textContent = thumb.dataset.title;
+    certDesc.textContent = thumb.dataset.desc;
+    certModal.style.display = 'flex';
+  });
+});
+
+// Close modal function
+function closeCertModal() {
+  certModal.style.display = 'none';
+}
+
+
+</script>
+
+</body>
+</html>

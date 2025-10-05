@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Portfolio - Ramkumar R</title>
+<!-- Font Awesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+html, body { height:100%; scroll-behavior:smooth; overflow-y:scroll; }
+body { font-family:'Montserrat',sans-serif; color:white; background:black; scroll-snap-type:y mandatory; }
+section { width:100%; min-height:100vh; display:flex; flex-direction:column; justify-content:center; align-items:center; scroll-snap-align:start; position:relative; text-align:center; padding:40px 20px; gap:30px; background:url('mech.jpg') no-repeat center center/cover; }
+.section-icons { position:absolute; top:20px; right:30px; display:flex; gap:20px; z-index:100; }
+.section-icons a { color:white; font-size:24px; text-decoration:none; background:rgba(255,255,255,0.1); padding:10px; border-radius:50%; backdrop-filter:blur(6px); transition:0.3s ease; }
+.section-icons a:hover { color:#ffeb3b; background:rgba(255,255,255,0.3); transform:scale(1.2); }
+
+.intro-section { text-align:right; justify-content:flex-end; align-items:flex-end; flex-direction:column; padding-right:10%; gap:20px; }
+.intro .greeting { font-size:50px; text-shadow:2px 2px 10px #00ffff33,0 0 20px #00ffff55; }
+.intro .name { font-size:80px; color:cyan; text-shadow:0 0 10px cyan,0 0 20px cyan,0 0 30px #00ffff99,0 0 40px #00ffffaa; transition: transform 0.3s, text-shadow 0.3s; }
+.intro .name:hover { transform:scale(1.1); text-shadow:0 0 15px cyan,0 0 30px cyan,0 0 45px #00ffffcc,0 0 60px #00ffffee; }
+.intro .about-content { font-size:20px; max-width:700px; text-align:right; color:white; line-height:1.8; }
+
+.section-row { display:flex; flex-direction:row; align-items:flex-start; gap:40px; flex-wrap:wrap; max-width:1000px; margin-top:20px; }
+.robot-image { width:250px; height:auto; border-radius:20px; object-fit:cover; }
+.content { font-size:20px; line-height:1.8; color:white; text-align:left; flex:1; display:flex; flex-direction:column; gap:20px; }
+section h2 { font-size:48px; color:cyan; margin-bottom:30px; text-shadow:0 0 10px cyan,0 0 20px cyan; align-self:flex-start; }
+
+/* Featured Industrial Visits */
+.featured-section { width:100%; display:flex; justify-content:center; align-items:center; flex-direction:column; gap:20px; }
+.featured-box { background: rgba(255,255,255,0.1); border-radius:16px; backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); border:1px solid rgba(255,255,255,0.2); max-width:900px; width:90%; height:400px; padding:20px; text-align:left; cursor:pointer; transition:0.3s ease; position:relative; overflow:hidden; display:flex; flex-direction:column; justify-content:space-between; }
+.featured-box:hover { background: rgba(255,255,255,0.2); }
+.featured-description { overflow: visible; white-space: normal; text-overflow: clip; margin-bottom:10px; }
+
+.iv-slide-track {
+  display:flex;
+  overflow-x:auto;
+  scroll-behavior:smooth;
+  border-radius:12px;
+  gap:10px;
+  height:220px; /* fixed landscape height */
+  justify-content:flex-start;
+  align-items:center;
+}
+
+.iv-images {
+  flex: 0 0 auto;
+  max-height:100%;
+  width:auto;
+  border-radius:12px;
+  object-fit:contain;
+}
+
+.dots { display:flex; justify-content:center; gap:15px; margin-top:15px; }
+.dot { height:15px; width:15px; background-color: rgba(255,255,255,0.5); border-radius:50%; display:inline-block; cursor:pointer; transition:0.3s ease; }
+.dot.active { background-color: cyan; }
+
+/* Modal */
+.modal { display:none; position:fixed; z-index:200; left:0; top:0; width:100%; height:100%; overflow:auto; background-color:rgba(0,0,0,0.95); padding:40px 20px; color:white; }
+.modal-content { max-width:1000px; margin:auto; background:rgba(0,0,0,0.9); padding:30px; border-radius:16px; overflow-y:auto; max-height:90vh; }
+.close { color:#fff; float:right; font-size:28px; font-weight:bold; cursor:pointer; }
+.close:hover { color:cyan; }
+
+#image-thumbnails img { transition:0.3s ease; cursor:pointer; border-radius:8px; }
+#image-thumbnails img:hover { transform:scale(1.1); }
+
+/* Ending Section */
+.ending-section { flex-direction:column; justify-content:center; align-items:center; text-align:center; gap:20px; }
+.ending-overlay { position:absolute; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.5); z-index:0; }
+.thank-text, .check-text { opacity:0; position:relative; color:cyan; text-shadow:0 0 15px cyan,0 0 30px cyan; margin:10px 0; z-index:1; }
+.thank-text { font-size:72px; animation: slideInLeft 1.2s ease-out forwards; }
+.check-text { font-size:48px; animation: slideInRight 1.2s ease-out forwards; }
+@keyframes slideInLeft { 0% { transform:translateX(-150%); opacity:0; } 100% { transform:translateX(0); opacity:1; } }
+@keyframes slideInRight { 0% { transform:translateX(150%); opacity:0; } 100% { transform:translateX(0); opacity:1; } }
+
+.reach-section { flex-direction:column; justify-content:center; align-items:center; text-align:center; padding:60px 20px; gap:40px; }
+.reach-section h2 { font-size:48px; color:cyan; margin-bottom:20px; text-shadow:0 0 10px cyan,0 0 20px cyan; }
+.contact-row { display:flex; justify-content:space-around; align-items:center; width:100%; max-width:800px; color:white; font-size:20px; gap:20px; flex-wrap:wrap; text-align:center; }
+
+@media(max-width:768px){
+  .intro .greeting{font-size:36px;}
+  .intro .name{font-size:60px;}
+  .intro .about-content{font-size:18px;}
+  section h2{font-size:36px;}
+  .content{font-size:18px;}
+  .robot-image{width:200px;}
+  .contact-row { flex-direction: column; gap: 15px; width: 90%; }
+  .section-row{flex-direction:column;align-items:center;}
+  .featured-box { height:auto; }
+  .iv-slide-track { height:180px; }
+}
+@media(max-width:480px){
+  .intro .greeting{font-size:28px;}
+  .intro .name{font-size:40px;}
+  .intro .about-content{font-size:16px;}
+  section h2{font-size:28px;}
+  .content{font-size:16px;}
+  .robot-image{width:150px;}
+  .contact-row { flex-direction: column; gap: 15px; width: 90%; }
+  .featured-box { height:auto; }
+  .iv-slide-track { height:150px; }
+}
+</style>
+</head>
+<body>
+
+<!-- Intro Section -->
+<section class="intro-section">
+  <div class="intro">
+    <div class="greeting">Hello I am</div>
+    <div class="name">RAMKUMAR R</div>
+    <div class="about-content">
+      I am young professional | Build @Techffoss | pre-Final Year | Mechanical & Automation 🦾 Engg | Aspiring Innovator in Robotics & Automation | Ex-Intern – MIT Siemens CoE | NCC Cadet | BIS | SME | ISTD | QMC | 🎓 '27 at SVCE
+    </div>
+  </div>
+  <div class="section-icons">
+    <a href="#"><i class="fa fa-home"></i></a>
+    <a href="#"><i class="fa fa-user"></i></a>
+    <a href="#"><i class="fa fa-graduation-cap"></i></a>
+    <a href="#"><i class="fa fa-photo-film"></i></a>
+    <a href="#"><i class="fa fa-envelope"></i></a>
+  </div>
+</section>
+
+<!-- Who I Am Section -->
+<section class="who-section">
+  <h2>Who I Am</h2>
+  <div class="section-row">
+    <img src="robot.png" class="robot-image" alt="Robot">
+    <div class="content">
+      NATIONALITY: INDIAN<br>
+      PH.NO: +91-3488888889<br>
+      EMAIL ID: ramkumar@gmail.com
+    </div>
+  </div>
+  <div class="section-icons">
+    <a href="#"><i class="fa fa-home"></i></a>
+    <a href="#"><i class="fa fa-user"></i></a>
+    <a href="#"><i class="fa fa-graduation-cap"></i></a>
+    <a href="#"><i class="fa fa-photo-film"></i></a>
+    <a href="#"><i class="fa fa-envelope"></i></a>
+  </div>
+</section>
+
+<!-- Education Section -->
+<section class="education-section">
+  <h2>Education</h2>
+  <div class="section-row">
+    <img src="robot.png" class="robot-image" alt="Robot">
+    <div class="content">
+      <p><i class="fa fa-arrow-right"></i> <strong>Undergraduate</strong><br>B.E Mechanical Engineering and Automation</p>
+      <p><i class="fa fa-arrow-right"></i> <strong>Class 11-12</strong><br>Fatima Matric Hr Sec School</p>
+      <p><i class="fa fa-arrow-right"></i> <strong>Class 10</strong><br>Fatima Matric Hr Sec School<br>Grade: 83%</p>
+    </div>
+  </div>
+  <div class="section-icons">
+    <a href="#"><i class="fa fa-home"></i></a>
+    <a href="#"><i class="fa fa-user"></i></a>
+    <a href="#"><i class="fa fa-graduation-cap"></i></a>
+    <a href="#"><i class="fa fa-photo-film"></i></a>
+    <a href="#"><i class="fa fa-envelope"></i></a>
+  </div>
+</section>
+
+<!-- Featured Industrial Visits Section -->
+<section class="featured-section">
+  <h2>Featured Industrial Visits</h2>
+  <div id="iv-container">
+    <!-- TAFE IV -->
+    <div class="featured-box" data-index="0">
+      <strong>Industrial Visit to TAFE - A Day of Learning and Exposure!</strong>
+      <p class="featured-description">
+        Yesterday, we had the incredible opportunity to visit TAFE – Tractors and Farm Equipment Limited, Kelambakkam Plant, Chennai...
+      </p>
+      <div class="iv-slide-track">
+        <img src="iv1.jpg" class="iv-images" alt="TAFE 1">
+        <img src="iv2.jpg" class="iv-images" alt="TAFE 2">
+        <img src="iv3.jpg" class="iv-images" alt="TAFE 3">
+        <img src="iv4.jpg" class="iv-images" alt="TAFE 4">
+        <img src="iv5.jpg" class="iv-images" alt="TAFE 5">
+        <img src="iv6.jpg" class="iv-images" alt="TAFE 6">
+        <img src="iv7.jpg" class="iv-images" alt="TAFE 7">
+      </div>
+      <div class="full-content" style="display:none;">
+        <p>
+          Full content: We witnessed:
+          <ul>
+            <li>Tractor child parts manufacturing</li>
+            <li>Gear heat treatment and quenching processes</li>
+            <li>Horizontal Machining Center worth ₹3 crores for crown wheels and pinions</li>
+            <li>ISO 9001:2008 certified facilities</li>
+          </ul>
+          A heartfelt thanks to our Head of Department and coordinating faculty members for organizing this enriching experience!
+        </p>
+        <img src="iv1.jpg">
+        <img src="iv2.jpg">
+        <img src="iv3.jpg">
+        <img src="iv4.jpg">
+        <img src="iv5.jpg">
+        <img src="iv6.jpg">
+        <img src="iv7.jpg">
+      </div>
+    </div>
+
+    <!-- Mahindra IV -->
+    <div class="featured-box" data-index="1" style="display:none;">
+      <strong>Mahindra Research Valley (MRV) Workshop</strong>
+      <p class="featured-description">
+        On May 10, 2025, I attended a one-day workshop at Mahindra Research Valley (MRV), Chengalpattu...
+      </p>
+      <div class="iv-slide-track">
+        <img src="mrv1.jpg" class="iv-images" alt="MRV 1">
+        <img src="mrv2.jpg" class="iv-images" alt="MRV 2">
+      </div>
+      <div class="full-content" style="display:none;">
+        <p>
+          Full content: The day began with an inspiring introduction by Velusamy Ramasamy Sir...
+          <ul>
+            <li>Battery Terminology Lab</li>
+            <li>Electric Powertrain Lab</li>
+            <li>Vibration & NVH Testing Labs</li>
+          </ul>
+        </p>
+        <img src="mrv1.jpg">
+        <img src="mrv2.jpg">
+      </div>
+    </div>
+  </div>
+  <div class="dots">
+    <span class="dot active" onclick="showIV(0)"></span>
+    <span class="dot" onclick="showIV(1)"></span>
+  </div>
+</section>
+
+<!-- Modal -->
+<div id="iv-modal" class="modal">
+  <div class="modal-content">
+    <span class="close" onclick="closeModal()">&times;</span>
+    <div id="modal-text"></div>
+    <div id="image-thumbnails" style="display:flex; flex-wrap:wrap; gap:10px; margin-top:20px;"></div>
+  </div>
+</div>
+
+<!-- Full Image Modal -->
+<div id="image-modal" class="modal">
+  <div class="modal-content" style="text-align:center;">
+    <span class="close" onclick="closeImageModal()">&times;</span>
+    <img id="full-image" src="" style="max-width:100%; max-height:80vh; object-fit:contain;">
+  </div>
+</div>
+
+<!-- Projects Section -->
+<section class="projects-section">
+  <h2>Projects</h2>
+  <div class="section-row">
+    <div class="content">
+      <strong>Project 1:</strong> Autonomous Robot Navigation System<br>
+      <strong>Project 2:</strong> Smart Factory IoT Dashboard<br>
+      <strong>Project 3:</strong> CNC Milling Automation
+    </div>
+  </div>
+</section>
+
+<!-- Reach Me Out Section -->
+<section class="reach-section">
+  <h2>Reach Me Out</h2>
+  <div class="contact-row">
+    <div><i class="fa fa-envelope"></i> ramkumar@gmail.com</div>
+    <div><i class="fa fa-phone"></i> +91-3488888889</div>
+    <div><i class="fa fa-linkedin"></i> LinkedIn</div>
+    <div><i class="fa fa-github"></i> GitHub</div>
+  </div>
+</section>
+
+<!-- Ending Section -->
+<section class="ending-section">
+  <div class="thank-text">THANK YOU</div>
+  <div class="check-text">FOR CHECKING OUT</div>
+</section>
+
+<script>
+const ivBoxes = document.querySelectorAll('.featured-box');
+const dots = document.querySelectorAll('.dot');
+const modal = document.getElementById('iv-modal');
+const modalText = document.getElementById('modal-text');
+
+function showIV(index){
+  ivBoxes.forEach((box,i)=>{ box.style.display=(i===index)?'flex':'none'; });
+  dots.forEach((dot,i)=>dot.classList.toggle('active', i===index));
+}
+
+ivBoxes.forEach(box=>{
+  box.addEventListener('click', ()=>{
+    const hiddenContent = box.querySelector('.full-content');
+    modalText.innerHTML = box.querySelector('strong').outerHTML + box.querySelector('.featured-description').outerHTML + hiddenContent.querySelector('p').outerHTML;
+
+    const thumbnailsDiv = document.getElementById('image-thumbnails');
+    thumbnailsDiv.innerHTML = '';
+    hiddenContent.querySelectorAll('img').forEach(img=>{
+      const thumb = document.createElement('img');
+      thumb.src = img.src;
+      thumb.style.width='150px';
+      thumb.addEventListener('click', ()=>{ openImageModal(img.src); });
+      thumbnailsDiv.appendChild(thumb);
+    });
+
+    modal.style.display='block';
+  });
+});
+
+function closeModal(){ modal.style.display='none'; }
+
+const imageModal = document.getElementById('image-modal');
+const fullImage = document.getElementById('full-image');
+function openImageModal(src){ fullImage.src=src; imageModal.style.display='block'; }
+function closeImageModal(){ imageModal.style.display='none'; }
+</script>
+
+</body>
+</html>
