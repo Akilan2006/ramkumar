@@ -1,6 +1,8 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Portfolio - Ramkumar R</title>
@@ -153,6 +155,32 @@ section h2 { font-size:48px; color:cyan; margin-bottom:30px; text-shadow:0 0 10p
   .intro-png { width: 100px; right: 5px; }
 }
 
+/* Keep exact desktop positioning but scale it visually on smaller screens */
+@media (max-width: 768px) {
+  .intro-png {
+    transform: scale(0.7) translateX(-120px);
+    transform-origin: top right;
+  }
+}
+
+@media (max-width: 480px) {
+  .intro-png {
+    transform: scale(0.55) translateX(-160px);
+    transform-origin: top right;
+  }
+}
+
+/* Fade up and slide from left animation */
+@keyframes fadeUpLeft {
+  0% {
+    opacity: 0;
+    transform: translateY(20px) translateX(-20px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) translateX(0);
+  }
+}
 
 
 </style>
@@ -162,14 +190,16 @@ section h2 { font-size:48px; color:cyan; margin-bottom:30px; text-shadow:0 0 10p
 <!-- Intro Section -->
 <section id="intro"  class="intro-section">
   <div class="intro">
-    <div class="greeting">Hello I am</div>
-    <div class="name">RAMKUMAR R</div>
+    <div class="greeting" style="font-family: 'Dancing Script', cursive; font-size: 64px; color: #fff; text-shadow: 2px 2px 15px #00ffff80, 0 0 25px #00ffffaa;">
+  Hello I am
+</div>
+    <div class="name ">RAMKUMAR R</div>
 
     <!-- PNG Image above the box -->
 <img src="rm.png" alt="Ramkumar" class="intro-png">
 
     <!-- Centered Box for Detailed Info -->
-<div class="about-content-box">
+<div class="about-content-box ">
   passionate pre-final year <b>B.E. Mechanical & Automation Engineering</b> student
   with a strong grasp of <b>Manufacturing, Robotics and Automation</b> for
   innovation. Proven leadership experience as <b>Cadet of NCC- Army SVCE</b>, and
@@ -424,6 +454,13 @@ Excited to share that I attended an internship today at the Siemens Center of Ex
     <span class="dot" onclick="showIV(2)"></span>
     <span class="dot" onclick="showIV(3)"></span>
   </div>
+  <div class="section-icons">
+  <a href="#intro"><i class="fa fa-home"></i></a>
+  <a href="#who"><i class="fa fa-user"></i></a>
+  <a href="#education"><i class="fa fa-graduation-cap"></i></a>
+  <a href="#featured"><i class="fa fa-photo-film"></i></a>
+  <a href="#reach"><i class="fa fa-envelope"></i></a>
+</div>
 </section>
 
 <!-- Modal -->
@@ -458,7 +495,17 @@ Excited to share that I attended an internship today at the Siemens Center of Ex
     <div class="activity-item" onclick="openActivity(2)" style="background:rgba(255,255,255,0.1); padding:20px; border-radius:15px; cursor:pointer;">
       <h3>Robotics Laboratory- capabilities of RT Toolbox software</h3>
     </div>
+    <div class="activity-item" onclick="openActivity(3)" style="background:rgba(255,255,255,0.1); padding:20px; border-radius:15px; cursor:pointer;">
+      <h3>🌟 Innovating for a Sustainable Future! 🌟</h3>
+    </div>
   </div>
+  <div class="section-icons">
+  <a href="#intro"><i class="fa fa-home"></i></a>
+  <a href="#who"><i class="fa fa-user"></i></a>
+  <a href="#education"><i class="fa fa-graduation-cap"></i></a>
+  <a href="#featured"><i class="fa fa-photo-film"></i></a>
+  <a href="#reach"><i class="fa fa-envelope"></i></a>
+</div>
 </section>
 
 <!-- Fullscreen Activity Modal -->
@@ -508,7 +555,19 @@ As part of the event, I participated in the workshop on "HYBRID MANUFACTURING �
       <img src="c2.jpg" style="width:100%; max-width:500px; border-radius:10px; margin-top:10px;">
       <img src="c3.jpg" style="width:100%; max-width:500px; border-radius:10px; margin-top:10px;">
     </div>
+
+    <div class="activity-detail" style="display:none;">
+      <h2>🌟 Innovating for a Sustainable Future! 🌟</h2>
+      <p>We are thrilled to have participated in Students Research Day 2K25 at our college, where we showcased our innovative idea: "Saline Water Purification Using Solar Radiation with Phase Change Material (PCM)." 💡☀️🌊</p>
+      <br><p>Water scarcity is a pressing global challenge, and our research focuses on leveraging solar energy and phase change materials to purify saline water efficiently. By utilizing solar radiation and advanced thermal storage, our approach enhances water purification while promoting sustainability.<br>
+<br>A huge shoutout to my incredible teammates Seyed Mohammed, Nivetha, and Thamizharasan for their dedication and collaborative spirit! 🚀<br>
+We're excited about the potential impact of our project and look forward to exploring further developments in sustainable water purification.
+Let’s keep innovating for a better tomorrow! 🌍💙</p><br>
+
+      <img src="in.jpg" style="width:100%; max-width:500px; border-radius:10px; margin-top:10px;">
+    </div>
   </div>
+  
 </div>
 
 <!-- Certificates Section -->
@@ -519,16 +578,38 @@ As part of the event, I participated in the workshop on "HYBRID MANUFACTURING �
   <div id="certificates-carousel" style="width:90%; max-width:900px; overflow-x:auto; display:flex; gap:20px; padding:20px; scroll-behavior:smooth;">
     <!-- Certificate 1 -->
     <img src="cer1.jpg" alt="Python Certificate" class="cert-thumb" 
-         data-title="National Level Online Quiz Competition organized by the Bureau of Indian Standards (BIS)" 
+         data-title="National Level Online Quiz Competition focused on IEC and Electrotechnical Standardsorganized by the Bureau of Indian Standards (BIS)" 
          data-desc="Completed Online Quiz Competition "
-         style="width:150px; height:100px; object-fit:cover; border-radius:10px; cursor:pointer;">
+         style="width:450px; height:300px; object-fit:cover; border-radius:10px; cursor:pointer;">
     <!-- Certificate 2 -->
+    <img src="cer5.jpg" alt="Python Certificate" class="cert-thumb" 
+         data-title="India-level quiz competition on Environment and Sustainability conducted by the Bureau of Indian Standards (BIS)." 
+         data-desc="Completed Online Quiz Competition "
+         style="width:450px; height:300px; object-fit:cover; border-radius:10px; cursor:pointer;">
+         <!-- Certificate 3 -->
     <img src="cer2.jpg" alt="NPTEL Certificate" class="cert-thumb" 
          data-title="NPTEL Certificate" 
          data-desc="Completed NPTEL online certification "
-         style="width:150px; height:100px; object-fit:cover; border-radius:10px; cursor:pointer;">
-    <!-- Certificate 3 -->
+         style="width:450px; height:300px; object-fit:cover; border-radius:10px; cursor:pointer;">
+    <!-- Certificate 4 -->
+    <img src="cer3.jpg" alt="cisco" class="cert-thumb" 
+         data-title="Cisco Networking Academy" 
+         data-desc="I have successfully completed the Introduction to IoT and Digital Transformation course "
+         style="width:450px; height:300px; object-fit:cover; border-radius:10px; cursor:pointer;">
+    <!-- Certificate 5 -->
+    <img src="cer4.jpg" alt="uipath" class="cert-thumb" 
+         data-title="UiPath platform" 
+         data-desc="I have successfully completed the UiPath Automation Implementation Methodology Fundamentals "
+         style="width:450px; height:300px; object-fit:cover; border-radius:10px; cursor:pointer;">
+    
   </div>
+  <div class="section-icons">
+  <a href="#intro"><i class="fa fa-home"></i></a>
+  <a href="#who"><i class="fa fa-user"></i></a>
+  <a href="#education"><i class="fa fa-graduation-cap"></i></a>
+  <a href="#featured"><i class="fa fa-photo-film"></i></a>
+  <a href="#reach"><i class="fa fa-envelope"></i></a>
+</div>
 </section>
 
 <!-- Certificate Popup Modal -->
@@ -564,11 +645,18 @@ Sorting station process Using Siemens TIA Portal and MTAB Process Stations</h3>
     
 
   </div>
+  <div class="section-icons">
+  <a href="#intro"><i class="fa fa-home"></i></a>
+  <a href="#who"><i class="fa fa-user"></i></a>
+  <a href="#education"><i class="fa fa-graduation-cap"></i></a>
+  <a href="#featured"><i class="fa fa-photo-film"></i></a>
+  <a href="#reach"><i class="fa fa-envelope"></i></a>
+</div>
 </section>
 
 <!-- 🧠 PROJECT DETAIL SECTION 1 -->
 <section id="project1" style="min-height:100vh; background:url('mech.jpg') center/cover no-repeat; color:white; font-family:'Poppins',sans-serif; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; backdrop-filter:blur(6px); background-color:rgba(0,0,0,0.6); padding:50px;">
-  <h2>Sorting station process Using Siemens TIA Portal and MTAB Process Stations</h2>
+  <br><br><h2>Sorting station process Using Siemens TIA Portal and MTAB Process Stations</h2>
   
   <p style="max-width:700px; margin-top:20px;">
     Sorting stations are crucial in modern industries for efficiently sorting objects based on 
@@ -594,6 +682,13 @@ Sorting station process Using Siemens TIA Portal and MTAB Process Stations</h3>
     <img src="p2.jfif" alt="Project Image 2" style="max-width:320px; width:100%; border-radius:15px;">
     <img src="p3.jfif" alt="Project Image 3" style="max-width:100px; width:100%; border-radius:15px;">
   </div>
+  <div class="section-icons">
+  <a href="#intro"><i class="fa fa-home"></i></a>
+  <a href="#who"><i class="fa fa-user"></i></a>
+  <a href="#education"><i class="fa fa-graduation-cap"></i></a>
+  <a href="#featured"><i class="fa fa-photo-film"></i></a>
+  <a href="#reach"><i class="fa fa-envelope"></i></a>
+</div>
 </section>
 
 
@@ -618,6 +713,14 @@ Sorting station process Using Siemens TIA Portal and MTAB Process Stations</h3>
 
   <!-- Image (right side) -->
   <img src="p4.jfif" alt="IOT Virtual Doctor Robot" style="max-width:300px; width:100%; border-radius:15px;">
+</div>
+
+<div class="section-icons">
+  <a href="#intro"><i class="fa fa-home"></i></a>
+  <a href="#who"><i class="fa fa-user"></i></a>
+  <a href="#education"><i class="fa fa-graduation-cap"></i></a>
+  <a href="#featured"><i class="fa fa-photo-film"></i></a>
+  <a href="#reach"><i class="fa fa-envelope"></i></a>
 </div>
 </section>
 
@@ -645,6 +748,14 @@ Sorting station process Using Siemens TIA Portal and MTAB Process Stations</h3>
       <a href="https://www.linkedin.com/in/ramkumarr2006/" target="_blank" style="color:white; text-decoration:none;">Ramkumar R</a>
     </div>
 
+    <div class="section-icons">
+  <a href="#intro"><i class="fa fa-home"></i></a>
+  <a href="#who"><i class="fa fa-user"></i></a>
+  <a href="#education"><i class="fa fa-graduation-cap"></i></a>
+  <a href="#featured"><i class="fa fa-photo-film"></i></a>
+  <a href="#reach"><i class="fa fa-envelope"></i></a>
+</div>
+
   </div>
 </section>
 
@@ -653,6 +764,13 @@ Sorting station process Using Siemens TIA Portal and MTAB Process Stations</h3>
 <section id="ending" class="ending-section">
   <div class="thank-text">THANK YOU</div>
   <div class="check-text">FOR CHECKING OUT</div>
+  <div class="section-icons">
+  <a href="#intro"><i class="fa fa-home"></i></a>
+  <a href="#who"><i class="fa fa-user"></i></a>
+  <a href="#education"><i class="fa fa-graduation-cap"></i></a>
+  <a href="#featured"><i class="fa fa-photo-film"></i></a>
+  <a href="#reach"><i class="fa fa-envelope"></i></a>
+</div>
 </section>
 
 <script>
@@ -758,6 +876,8 @@ certThumbs.forEach(thumb => {
 function closeCertModal() {
   certModal.style.display = 'none';
 }
+
+
 
 
 </script>
